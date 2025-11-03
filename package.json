@@ -1,0 +1,49 @@
+{
+  "name": "elunic-langraph-rag",
+  "version": "0.0.1",
+  "description": "Demonstrates use of Weaviate Vector DB, LangGraph, LangChain, and RAG",
+  "license": "ISC",
+  "author": "Muhammad Mohsin Zafar",
+  "type": "commonjs",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "examples": "node index.js --examples",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "init-weaviate": "node scripts/init-weaviate.js",
+    "explore-weaviate": "node scripts/explore-weaviate.js",
+    "view-data": "node scripts/view-data.js",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:logs": "docker-compose logs -f weaviate",
+    "setup": "npm install && docker-compose up -d && timeout /t 10 && npm run init-weaviate"
+  },
+  "dependencies": {
+    "@langchain/core": "^1.0.2",
+    "@langchain/google-genai": "^1.0.0",
+    "@langchain/langgraph": "^1.0.1",
+    "dotenv": "^17.2.2",
+    "langchain": "^1.0.2",
+    "weaviate-client": "^3.8.1",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/**/*.test.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}
